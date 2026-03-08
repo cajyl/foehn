@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foehn"
+version = "0.1.0"
+description = "Transfer massive files between distant machines via cloud CDN pipes"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "CAJYL" }]
+dependencies = [
+    "google-auth>=2.0",
+    "google-auth-oauthlib>=1.0",
+    "google-api-python-client>=2.0",
+    "cryptography>=41.0",
+]
+
+[project.scripts]
+cbsend = "foehn.cli:send_main"
+cbreceive = "foehn.cli:receive_main"
+
+[tool.setuptools.packages.find]
+include = ["foehn*"]
